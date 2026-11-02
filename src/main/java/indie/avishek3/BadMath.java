@@ -19,6 +19,61 @@ public abstract class BadMath {
         return BadMath.TAU;
     }
 
+    public static int max(int ... integers) {
+        int result = integers[0];
+        for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
+            result = BadMath.max(result, integers[index]);
+        }
+
+        return result;
+    }
+
+    public static long max(long ... long_integers) {
+        long result = long_integers[0];
+        for (int index = 1; index < long_integers.length; index = BadMath.incrementExact(index)) {
+            result = BadMath.max(result, long_integers[index]);
+        }
+
+        return result;
+    }
+
+    public static double max(double ... real_numbers) {
+        double result = real_numbers[0];
+        for (int index = 1; index < real_numbers.length; index = BadMath.incrementExact(index)) {
+            result = BadMath.max(result, real_numbers[index]);
+        }
+
+        return result;
+    }
+
+    public static int min(int ... integers) {
+        int result = integers[0];
+        for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
+            result = BadMath.min(result, integers[index]);
+        }
+
+        return result;
+    }
+
+    public static long min(long ... long_integers) {
+        long result = long_integers[0];
+        for (int index = 1; index < long_integers.length; index = BadMath.incrementExact(index)) {
+            result = BadMath.min(result, long_integers[index]);
+        }
+
+        return result;
+    }
+
+    public static double min(double ... real_numbers) {
+        double result = real_numbers[0];
+        for (int index = 1; index < real_numbers.length; index = BadMath.incrementExact(index)) {
+            result = BadMath.min(result, real_numbers[index]);
+        }
+
+        return result;
+    }
+
+
     public static int addExact(int ... integers) {
         int result = 0;
 
@@ -77,10 +132,6 @@ public abstract class BadMath {
         }
 
         return result;
-    }
-
-    public static float abs(float a) {
-        return Math.abs(a);
     }
 
     public static long abs(long a) {
@@ -143,10 +194,6 @@ public abstract class BadMath {
         return Math.min(x, y);
     }
 
-    public static float min(float x, float y) {
-        return Math.min(x, y);
-    }
-
     public static long max(long a, long b) {
         return Math.max(a, b);
     }
@@ -156,10 +203,6 @@ public abstract class BadMath {
     }
 
     public static double max(double a, double b) {
-        return Math.max(a, b);
-    }
-
-    public static float max(float a, float b) {
         return Math.max(a, b);
     }
 
@@ -176,10 +219,6 @@ public abstract class BadMath {
     }
 
     public static long round(double a) {
-        return Math.round(a);
-    }
-
-    public static int round(float a) {
         return Math.round(a);
     }
 
@@ -255,28 +294,12 @@ public abstract class BadMath {
         return Math.fma(a, b, c);
     }
 
-    public static float fma(float a, float b, float c) {
-        return Math.fma(a, b, c);
-    }
-
     public static double copySign(double a, double b) {
         return Math.copySign(a, b);
     }
 
-    public static float copySign(float a, float b) {
-        return Math.copySign(a, b);
-    }
-
-    public static float signum(float a) {
-        return Math.signum(a);
-    }
-
     public static double signum(double a) {
         return Math.signum(a);
-    }
-
-    public static float clamp(float a, float b, float c) {
-        return Math.clamp(a, b, c);
     }
 
     public static int clamp(long a, int b, int c) {
@@ -291,16 +314,8 @@ public abstract class BadMath {
         return Math.clamp(a, b, c);
     }
 
-    public static float scalb(float a, int b) {
-        return Math.scalb(a, b);
-    }
-
     public static double scalb(double a, int b) {
         return Math.scalb(a, b);
-    }
-
-    public static int getExponent(float a) {
-        return Math.getExponent(a);
     }
 
     public static int getExponent(double a) {
@@ -455,10 +470,6 @@ public abstract class BadMath {
         return Math.absExact(a);
     }
 
-    public static float ulp(float a) {
-        return Math.ulp(a);
-    }
-
     public static double ulp(double a) {
         return Math.ulp(a);
     }
@@ -467,20 +478,8 @@ public abstract class BadMath {
         return Math.nextAfter(a, b);
     }
 
-    public static float nextAfter(float a, double b) {
-        return Math.nextAfter(a, b);
-    }
-
-    public static float nextUp(float a) {
-        return Math.nextUp(a);
-    }
-
     public static double nextUp(double a) {
         return Math.nextUp(a);
-    }
-
-    public static float nextDown(float a) {
-        return Math.nextDown(a);
     }
 
     public static double nextDown(double a) {
