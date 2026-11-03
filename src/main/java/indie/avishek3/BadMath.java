@@ -1,11 +1,27 @@
+/* Copyright (C) 2026 avishek3 avishek3@myyahoo.com
+
+   bad-math is free software: you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+
+   bad-math is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU General Public License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with bad-math.  If not, see <https:www.gnu.org/licenses/>.
+*/
+
 package indie.avishek3;
 
 public abstract class BadMath {
-    private static final double E = Math.E;
+    protected static final double E = Math.E;
 
-    private static final double PI = Math.PI;
+    protected static final double PI = Math.PI;
 
-    private static final double TAU = Math.TAU;
+    protected static final double TAU = Math.TAU;
 
     public static double getEulerConstant() {
         return BadMath.E;
