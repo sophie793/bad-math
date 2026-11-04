@@ -111,10 +111,14 @@ public abstract class BadMath {
     }
 
     public static int subtractExact(int ... integers) {
-        int result = 0;
+        int result = integers[0];
 
-        for (int integer : integers) {
-            result = BadMath.subtractExact(result, integer);
+        for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
+            result = BadMath.subtractExact(result, integers[index]);
+        }
+
+        if (integers.length == 1) {
+            result = BadMath.negateExact(result);
         }
 
         return result;
