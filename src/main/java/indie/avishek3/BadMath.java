@@ -35,7 +35,7 @@ public abstract class BadMath {
         return BadMath.TAU;
     }
 
-    public static int max(int ... integers) {
+    public static int max(int... integers) {
         int result = integers[0];
         for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
             result = BadMath.max(result, integers[index]);
@@ -44,16 +44,20 @@ public abstract class BadMath {
         return result;
     }
 
-    public static long max(long ... long_integers) {
-        long result = long_integers[0];
-        for (int index = 1; index < long_integers.length; index = BadMath.incrementExact(index)) {
-            result = BadMath.max(result, long_integers[index]);
+    public static int max() {
+        throw new IllegalArgumentException("Expected at least one argument.");
+    }
+
+    public static long max(long... integers) {
+        long result = integers[0];
+        for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
+            result = BadMath.max(result, integers[index]);
         }
 
         return result;
     }
 
-    public static double max(double ... real_numbers) {
+    public static double max(double... real_numbers) {
         double result = real_numbers[0];
         for (int index = 1; index < real_numbers.length; index = BadMath.incrementExact(index)) {
             result = BadMath.max(result, real_numbers[index]);
@@ -62,7 +66,7 @@ public abstract class BadMath {
         return result;
     }
 
-    public static int min(int ... integers) {
+    public static int min(int... integers) {
         int result = integers[0];
         for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
             result = BadMath.min(result, integers[index]);
@@ -71,16 +75,20 @@ public abstract class BadMath {
         return result;
     }
 
-    public static long min(long ... long_integers) {
-        long result = long_integers[0];
-        for (int index = 1; index < long_integers.length; index = BadMath.incrementExact(index)) {
-            result = BadMath.min(result, long_integers[index]);
+    public static int min() {
+        throw new IllegalArgumentException("Expected at least one argument.");
+    }
+
+    public static long min(long... integers) {
+        long result = integers[0];
+        for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
+            result = BadMath.min(result, integers[index]);
         }
 
         return result;
     }
 
-    public static double min(double ... real_numbers) {
+    public static double min(double... real_numbers) {
         double result = real_numbers[0];
         for (int index = 1; index < real_numbers.length; index = BadMath.incrementExact(index)) {
             result = BadMath.min(result, real_numbers[index]);
@@ -89,8 +97,11 @@ public abstract class BadMath {
         return result;
     }
 
+    public static int add(int... integers) {
+        return BadMath.addExact(integers);
+    }
 
-    public static int addExact(int ... integers) {
+    public static int addExact(int... integers) {
         int result = 0;
 
         for (int integer : integers) {
@@ -100,41 +111,73 @@ public abstract class BadMath {
         return result;
     }
 
-    public static long addExact(long ... long_integers) {
+    public static long add(long... integers) {
+        return BadMath.addExact(integers);
+    }
+
+    public static long addExact(long... integers) {
         long result = 0;
 
-        for (long long_integer : long_integers) {
+        for (long long_integer : integers) {
             result = BadMath.addExact(result, long_integer);
         }
 
         return result;
     }
 
-    public static int subtractExact(int ... integers) {
+    public static int subtract(int... integers) {
+        return BadMath.subtractExact(integers);
+    }
+
+    public static int subtractExact(int... integers) {
         int result = integers[0];
 
         for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
             result = BadMath.subtractExact(result, integers[index]);
         }
 
-        if (integers.length == 1) {
-            result = BadMath.negateExact(result);
-        }
-
         return result;
     }
 
-    public static long subtractExact(long ... long_integers) {
+    public static int subtract(int integer) {
+        return BadMath.subtractExact(integer);
+    }
+
+    public static int subtractExact(int integer) {
+        return BadMath.negateExact(integer);
+    }
+
+    public static int subtract() {
+        return BadMath.subtractExact();
+    }
+
+    public static int subtractExact() {
+        throw new IllegalArgumentException("Expected at least one argument.");
+    }
+
+    public static long subtract(long... integers) {
+        return BadMath.subtractExact(integers);
+    }
+
+    public static long subtractExact(long... integers) {
         long result = 0;
 
-        for (long long_integer : long_integers) {
+        for (long long_integer : integers) {
             result = BadMath.subtractExact(result, long_integer);
         }
 
         return result;
     }
 
-    public static int multiplyExact(int ... integers) {
+    public static long subtractExact(long long_integer) {
+        return BadMath.negateExact(long_integer);
+    }
+
+    public static int multiply(int... integers) {
+        return multiplyExact(integers);
+    }
+
+    public static int multiplyExact(int... integers) {
         int result = 1;
 
         for (int integer : integers) {
@@ -144,11 +187,15 @@ public abstract class BadMath {
         return result;
     }
 
-    public static long multiplyExact(long ... long_integers) {
+    public static long multiply(long... integers) {
+        return multiplyExact(integers);
+    }
+
+    public static long multiplyExact(long... integers) {
         long result = 1;
 
-        for (long long_integer : long_integers) {
-            result = BadMath.multiplyExact(long_integer, result);
+        for (long integer : integers) {
+            result = BadMath.multiplyExact(integer, result);
         }
 
         return result;
@@ -448,6 +495,28 @@ public abstract class BadMath {
 
     public static double random() {
         return Math.random();
+    }
+
+    public static int divide(int... integers) {
+        return divideExact(integers);
+    }
+
+    public static int divideExact(int... integers) {
+        int result = integers[0];
+
+        for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
+            result = BadMath.divideExact(result, integers[index]);
+        }
+
+        return result;
+    }
+
+    public static int divide() {
+        return divideExact();
+    }
+
+    public static int divideExact() {
+        throw new IllegalArgumentException();
     }
 
     public static int divideExact(int x, int y) {

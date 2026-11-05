@@ -22,7 +22,37 @@ import indie.avishek3.BadMath;
 
 public class BadMathTest {
     @Test
-    public void shouldAnswerWithTrue() {
-        Assertions.assertEquals(30, BadMath.addExact(10, 10, 10));
+    public void testZeroArgumentAdd() {
+        Assertions.assertEquals(0, BadMath.add());
+    }
+
+    @Test
+    public void testSingleArgumentAdd() {
+
+    }
+
+    @Test
+    public void testZeroArgumentSubtract() {
+        Assertions.<IllegalArgumentException>assertThrows(IllegalArgumentException.class, () -> BadMath.subtract());
+    }
+
+    @Test
+    public void testZeroArgumentDivide() {
+        Assertions.<IllegalArgumentException>assertThrows(IllegalArgumentException.class, () -> BadMath.divide());
+    }
+
+    @Test
+    public void testZeroArgumentMultiply() {
+        Assertions.assertEquals(1, BadMath.multiply());
+    }
+
+    @Test
+    public void testZeroArgumentMax() {
+        Assertions.<IllegalArgumentException>assertThrows(IllegalArgumentException.class, () -> BadMath.max());
+    }
+
+    @Test
+    public void testZeroArgumentMin() {
+        Assertions.<IllegalArgumentException>assertThrows(IllegalArgumentException.class, () -> BadMath.min());
     }
 }
