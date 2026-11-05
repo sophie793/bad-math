@@ -98,10 +98,6 @@ public abstract class BadMath {
     }
 
     public static int add(int... integers) {
-        return BadMath.addExact(integers);
-    }
-
-    public static int addExact(int... integers) {
         int result = 0;
 
         for (int integer : integers) {
@@ -112,24 +108,16 @@ public abstract class BadMath {
     }
 
     public static long add(long... integers) {
-        return BadMath.addExact(integers);
-    }
-
-    public static long addExact(long... integers) {
         long result = 0;
 
-        for (long long_integer : integers) {
-            result = BadMath.addExact(result, long_integer);
+        for (long integer : integers) {
+            result = BadMath.addExact(result, integer);
         }
 
         return result;
     }
 
     public static int subtract(int... integers) {
-        return BadMath.subtractExact(integers);
-    }
-
-    public static int subtractExact(int... integers) {
         int result = integers[0];
 
         for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
@@ -140,44 +128,28 @@ public abstract class BadMath {
     }
 
     public static int subtract(int integer) {
-        return BadMath.subtractExact(integer);
-    }
-
-    public static int subtractExact(int integer) {
         return BadMath.negateExact(integer);
     }
 
     public static int subtract() {
-        return BadMath.subtractExact();
-    }
-
-    public static int subtractExact() {
         throw new IllegalArgumentException("Expected at least one argument.");
     }
 
     public static long subtract(long... integers) {
-        return BadMath.subtractExact(integers);
-    }
-
-    public static long subtractExact(long... integers) {
         long result = 0;
 
-        for (long long_integer : integers) {
-            result = BadMath.subtractExact(result, long_integer);
+        for (long integer : integers) {
+            result = BadMath.subtractExact(result, integer);
         }
 
         return result;
     }
 
-    public static long subtractExact(long long_integer) {
-        return BadMath.negateExact(long_integer);
+    public static long subtract(long integer) {
+        return BadMath.negateExact(integer);
     }
 
     public static int multiply(int... integers) {
-        return multiplyExact(integers);
-    }
-
-    public static int multiplyExact(int... integers) {
         int result = 1;
 
         for (int integer : integers) {
@@ -188,10 +160,6 @@ public abstract class BadMath {
     }
 
     public static long multiply(long... integers) {
-        return multiplyExact(integers);
-    }
-
-    public static long multiplyExact(long... integers) {
         long result = 1;
 
         for (long integer : integers) {
