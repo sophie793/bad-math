@@ -466,10 +466,6 @@ public abstract class BadMath {
     }
 
     public static int divide(int... integers) {
-        return divideExact(integers);
-    }
-
-    public static int divideExact(int... integers) {
         int result = integers[0];
 
         for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
@@ -479,12 +475,26 @@ public abstract class BadMath {
         return result;
     }
 
-    public static int divide() {
-        return divideExact();
+    public static int divide(int integer) {
+        throw new IllegalArgumentException("At least two argument required.");
     }
 
-    public static int divideExact() {
-        throw new IllegalArgumentException();
+    public static int divide() {
+        throw new IllegalArgumentException("At least two argument required.");
+    }
+
+    public static long divide(long... integers) {
+        long result = integers[0];
+
+        for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
+            result = BadMath.divideExact(result, integers[index]);
+        }
+
+        return result;
+    }
+
+    public static long divide(long integer) {
+        throw new IllegalArgumentException("At least two argument required.");
     }
 
     public static int divideExact(int x, int y) {

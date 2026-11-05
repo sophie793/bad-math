@@ -27,8 +27,8 @@ public class BadMathTest {
     }
 
     @Test
-    public void testSingleArgumentAdd() {
-
+    public void testSingleArgumentDivide() {
+        Assertions.<IllegalArgumentException>assertThrows(IllegalArgumentException.class, () -> BadMath.divide(45));
     }
 
     @Test
