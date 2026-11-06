@@ -16,12 +16,90 @@
 
 package indie.avishek3;
 
+/**
+   This class contains better methods than Java's own Math class.
+   @author avishek3
+   @version 1.0.0
+ */
 public abstract class BadMath {
-    protected static final double E = Math.E;
+    public static long multiply(long x, int y) {
+        return BadMath.multiplyExact(x, y);
+    }
 
-    protected static final double PI = Math.PI;
+    public static long divide(long... integers) {
+        if (integers.length < 2) {
+            throw new IllegalArgumentException("Expected at least two arguments.");
+        }
 
-    protected static final double TAU = Math.TAU;
+        long result = integers[0];
+
+        for (int index = 1; index < integers.length; index = BadMath.increment(index)) {
+            result = BadMath.divideExact(result, integers[index]);
+        }
+
+        return result;
+    }
+
+    public static int divide(int... integers) {
+        if (integers.length < 2) {
+            throw new IllegalArgumentException("Expected at least two arguments.");
+        }
+
+        int result = integers[0];
+
+        for (int index = 1; index < integers.length; index = BadMath.increment(index)) {
+            result = BadMath.divideExact(result, integers[index]);
+        }
+
+        return result;
+    }
+
+    public static long decrement(long integer) {
+        return BadMath.decrementExact(integer);
+    }
+
+    public static long increment(long integer) {
+        return BadMath.incrementExact(integer);
+    }
+
+    public static int decrement(int integer) {
+        return BadMath.decrementExact(integer);
+    }
+
+    public static int increment(int integer) {
+        return BadMath.incrementExact(integer);
+    }
+
+    public static int negate(int integer) {
+        return BadMath.negateExact(integer);
+    }
+
+    public static long negate(long integer) {
+        return BadMath.negateExact(integer);
+    }
+
+    /**
+       Returns unsigned base raised to the power of exponent, throwing an exception if the result overflows an unsigned long. When exponent is 0, the returned value is 1.
+       @param base The unsigned base.
+       @param exponent The exponent.
+       @return base raised to the power of exponent.
+       @throws ArithmeticException when n is negative, or when the result overflows an unsigned long.
+     */
+    public static long unsignedPower(long base, int exponent) {
+        return BadMath.unsignedPowExact(base, exponent);
+    }
+
+    public static int power(int base, int exponent) {
+        return BadMath.powExact(base, exponent);
+    }
+
+    public static long unsignedPower(int base, int exponent) {
+        return BadMath.unsignedPowExact(base, exponent);
+    }
+
+    public static long power(long base, int exponent) {
+        return Math.powExact(base, exponent);
+    }
 
     public static double getEulerConstant() {
         return BadMath.E;
@@ -35,69 +113,89 @@ public abstract class BadMath {
         return BadMath.TAU;
     }
 
-    public static int max(int... integers) {
+    public static int maximum(int... integers) {
+        if (integers.length < 2) {
+            throw new IllegalArgumentException("Expected at least two arguments.");
+        }
+
         int result = integers[0];
-        for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
+        for (int index = 1; index < integers.length; index = BadMath.increment(index)) {
             result = BadMath.max(result, integers[index]);
         }
 
         return result;
     }
 
-    public static int max() {
-        throw new IllegalArgumentException("Expected at least one argument.");
-    }
+    public static long maximum(long... integers) {
+        if (integers.length < 2) {
+            throw new IllegalArgumentException("Expected at least two arguments.");
+        }
 
-    public static long max(long... integers) {
         long result = integers[0];
-        for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
+        for (int index = 1; index < integers.length; index = BadMath.increment(index)) {
             result = BadMath.max(result, integers[index]);
         }
 
         return result;
     }
 
-    public static double max(double... real_numbers) {
-        double result = real_numbers[0];
-        for (int index = 1; index < real_numbers.length; index = BadMath.incrementExact(index)) {
-            result = BadMath.max(result, real_numbers[index]);
+    public static double maximum(double... numbers) {
+        if (numbers.length < 2) {
+            throw new IllegalArgumentException("Expected at least two arguments.");
+        }
+
+        double result = numbers[0];
+        for (int index = 1; index < numbers.length; index = BadMath.increment(index)) {
+            result = BadMath.max(result, numbers[index]);
         }
 
         return result;
     }
 
-    public static int min(int... integers) {
+    public static int minimum(int... integers) {
+        if (integers.length < 2) {
+            throw new IllegalArgumentException("Expected at least two arguments.");
+        }
+
         int result = integers[0];
-        for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
+        for (int index = 1; index < integers.length; index = BadMath.increment(index)) {
             result = BadMath.min(result, integers[index]);
         }
 
         return result;
     }
 
-    public static int min() {
-        throw new IllegalArgumentException("Expected at least one argument.");
-    }
+    public static long minimum(long... integers) {
+        if (integers.length == 0) {
+            throw new IllegalArgumentException("Expected at least one argument.");
+        }
 
-    public static long min(long... integers) {
         long result = integers[0];
-        for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
+        for (int index = 1; index < integers.length; index = BadMath.increment(index)) {
             result = BadMath.min(result, integers[index]);
         }
 
         return result;
     }
 
-    public static double min(double... real_numbers) {
-        double result = real_numbers[0];
-        for (int index = 1; index < real_numbers.length; index = BadMath.incrementExact(index)) {
-            result = BadMath.min(result, real_numbers[index]);
+    public static double minimum(double... numbers) {
+        if (numbers.length == 0) {
+            throw new IllegalArgumentException("Expected at least one argument.");
+        }
+
+        double result = numbers[0];
+        for (int index = 1; index < numbers.length; index = BadMath.increment(index)) {
+            result = BadMath.min(result, numbers[index]);
         }
 
         return result;
     }
 
     public static int add(int... integers) {
+        if (integers.length == 0) {
+            throw new IllegalArgumentException("Expected at least two arguments.");
+        }
+
         int result = 0;
 
         for (int integer : integers) {
@@ -108,6 +206,10 @@ public abstract class BadMath {
     }
 
     public static long add(long... integers) {
+        if (integers.length == 0) {
+            throw new IllegalArgumentException("Expected at least two arguments.");
+        }
+
         long result = 0;
 
         for (long integer : integers) {
@@ -118,38 +220,38 @@ public abstract class BadMath {
     }
 
     public static int subtract(int... integers) {
+        if (integers.length < 2) {
+            throw new IllegalArgumentException("Expected at least two arguments.");
+        }
+
         int result = integers[0];
 
-        for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
+        for (int index = 1; index < integers.length; index = BadMath.increment(index)) {
             result = BadMath.subtractExact(result, integers[index]);
         }
 
         return result;
     }
 
-    public static int subtract(int integer) {
-        return BadMath.negateExact(integer);
-    }
-
-    public static int subtract() {
-        throw new IllegalArgumentException("Expected at least one argument.");
-    }
-
     public static long subtract(long... integers) {
-        long result = 0;
+        if (integers.length < 2) {
+            throw new IllegalArgumentException("Expected at least two arguments.");
+        }
 
-        for (long integer : integers) {
-            result = BadMath.subtractExact(result, integer);
+        long result = integers[0];
+
+        for (int index = 1; index < integers.length; index = BadMath.increment(index)) {
+            result = BadMath.subtractExact(result, integers[index]);
         }
 
         return result;
     }
 
-    public static long subtract(long integer) {
-        return BadMath.negateExact(integer);
-    }
-
     public static int multiply(int... integers) {
+        if (integers.length < 2) {
+            throw new IllegalArgumentException("Expected at least two arguments.");
+        }
+
         int result = 1;
 
         for (int integer : integers) {
@@ -160,6 +262,10 @@ public abstract class BadMath {
     }
 
     public static long multiply(long... integers) {
+        if (integers.length < 2) {
+            throw new IllegalArgumentException("Expected at least two arguments.");
+        }
+
         long result = 1;
 
         for (long integer : integers) {
@@ -168,6 +274,12 @@ public abstract class BadMath {
 
         return result;
     }
+
+    protected static final double E = Math.E;
+
+    protected static final double PI = Math.PI;
+
+    protected static final double TAU = Math.TAU;
 
     public static long abs(long a) {
         return Math.abs(a);
@@ -465,38 +577,6 @@ public abstract class BadMath {
         return Math.random();
     }
 
-    public static int divide(int... integers) {
-        int result = integers[0];
-
-        for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
-            result = BadMath.divideExact(result, integers[index]);
-        }
-
-        return result;
-    }
-
-    public static int divide(int integer) {
-        throw new IllegalArgumentException("At least two argument required.");
-    }
-
-    public static int divide() {
-        throw new IllegalArgumentException("At least two argument required.");
-    }
-
-    public static long divide(long... integers) {
-        long result = integers[0];
-
-        for (int index = 1; index < integers.length; index = BadMath.incrementExact(index)) {
-            result = BadMath.divideExact(result, integers[index]);
-        }
-
-        return result;
-    }
-
-    public static long divide(long integer) {
-        throw new IllegalArgumentException("At least two argument required.");
-    }
-
     public static int divideExact(int x, int y) {
         return Math.divideExact(x, y);
     }
@@ -553,19 +633,19 @@ public abstract class BadMath {
         return Math.nextDown(a);
     }
 
-    public static int powExact(int a, int b) {
-        return Math.powExact(a, b);
+    public static int powExact(int base, int exponent) {
+        return Math.powExact(base, exponent);
     }
 
-    public static long powExact(long a, int b) {
-        return Math.powExact(a, b);
+    public static long powExact(long base, int exponent) {
+        return Math.powExact(base, exponent);
     }
 
-    public static long unsignedPowExact(long a, int b) {
-        return Math.unsignedPowExact(a, b);
+    public static long unsignedPowExact(long base, int exponent) {
+        return Math.unsignedPowExact(base, exponent);
     }
 
-    public static int unsignedPowExact(int x, int y) {
-        return Math.unsignedPowExact(x, y);
+    public static int unsignedPowExact(int base, int exponent) {
+        return Math.unsignedPowExact(base, exponent);
     }
 }
