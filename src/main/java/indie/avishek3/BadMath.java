@@ -22,6 +22,38 @@ package indie.avishek3;
    @version 1.0.0
  */
 public abstract class BadMath {
+    public static long unsignedMultiply(long... integers) {
+        if (integers.length < 2) {
+            throw new IllegalArgumentException("Expected at least two arguments.");
+        }
+
+        int result = 1;
+
+        for (int integer : integers) {
+            result = BadMath.unsignedMultiplyExact(integer, result);
+        }
+
+        return result;
+    }
+
+    public static int unsignedMultiply(int... integers) {
+        if (integers.length < 2) {
+            throw new IllegalArgumentException("Expected at least two arguments.");
+        }
+
+        int result = 1;
+
+        for (int integer : integers) {
+            result = BadMath.unsignedMultiplyExact(integer, result);
+        }
+
+        return result;
+    }
+
+    public static long unsignedMultiply(long x, int y) {
+        return BadMath.unsignedMultiplyExact(x, y);
+    }
+
     public static long multiply(long x, int y) {
         return BadMath.multiplyExact(x, y);
     }
@@ -192,7 +224,7 @@ public abstract class BadMath {
     }
 
     public static int add(int... integers) {
-        if (integers.length == 0) {
+        if (integers.length < 2) {
             throw new IllegalArgumentException("Expected at least two arguments.");
         }
 
@@ -206,7 +238,7 @@ public abstract class BadMath {
     }
 
     public static long add(long... integers) {
-        if (integers.length == 0) {
+        if (integers.length < 2) {
             throw new IllegalArgumentException("Expected at least two arguments.");
         }
 

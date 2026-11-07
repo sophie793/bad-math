@@ -4,9 +4,9 @@
 
     <groupId>indie.avishek3</groupId>
     <artifactId>bad-math</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0.0</version>
 
-    <name>bad_math</name>
+    <name>bad-math</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
