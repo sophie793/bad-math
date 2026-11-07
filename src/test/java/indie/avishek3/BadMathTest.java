@@ -22,17 +22,13 @@ import indie.avishek3.BadMath;
 
 public class BadMathTest {
     @Test
-    public void testAdd() {
-    }
-
-    @Test
     public void testZeroArgumentAdd() {
         Assertions.assertThrowsExactly(IllegalArgumentException.class, () -> BadMath.add());
     }
 
     @Test
-    public void testSingleArgumentDivide() {
-        Assertions.<IllegalArgumentException>assertThrows(IllegalArgumentException.class, () -> BadMath.divide(45));
+    public void testSingleArgumentAdd() {
+        Assertions.assertThrowsExactly(IllegalArgumentException.class, () -> BadMath.add(34));
     }
 
     @Test
@@ -41,13 +37,28 @@ public class BadMathTest {
     }
 
     @Test
+    public void testSingleArgumentSubtract() {
+        Assertions.<IllegalArgumentException>assertThrows(IllegalArgumentException.class, () -> BadMath.subtract(44));
+    }
+
+    @Test
     public void testZeroArgumentDivide() {
         Assertions.<IllegalArgumentException>assertThrows(IllegalArgumentException.class, () -> BadMath.divide());
     }
 
     @Test
+    public void testSingleArgumentDivide() {
+        Assertions.<IllegalArgumentException>assertThrows(IllegalArgumentException.class, () -> BadMath.divide(45));
+    }
+
+    @Test
     public void testZeroArgumentMultiply() {
-        Assertions.assertThrowsExactly(IllegalArgumentException.class, () -> BadMath.add());
+        Assertions.assertThrowsExactly(IllegalArgumentException.class, () -> BadMath.multiply());
+    }
+
+    @Test
+    public void testSingleArgumentMultiply() {
+        Assertions.assertThrowsExactly(IllegalArgumentException.class, () -> BadMath.multiply(44));
     }
 
     @Test
@@ -56,7 +67,17 @@ public class BadMathTest {
     }
 
     @Test
+    public void testSingleArgumentMaximum() {
+        Assertions.<IllegalArgumentException>assertThrows(IllegalArgumentException.class, () -> BadMath.maximum(45));
+    }
+
+    @Test
     public void testZeroArgumentMinimum() {
         Assertions.<IllegalArgumentException>assertThrows(IllegalArgumentException.class, () -> BadMath.minimum());
+    }
+
+    @Test
+    public void testSingleArgumentMinimum() {
+        Assertions.<IllegalArgumentException>assertThrows(IllegalArgumentException.class, () -> BadMath.minimum(66));
     }
 }
