@@ -35,9 +35,9 @@ public abstract class BadMath {
             throw new IllegalArgumentException("Expected at least two arguments.");
         }
 
-        int result = 1;
+        long result = 1;
 
-        for (int integer : integers) {
+        for (long integer : integers) {
             result = BadMath.unsignedMultiplyExact(integer, result);
         }
 
