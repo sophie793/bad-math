@@ -22,6 +22,14 @@ package indie.avishek3;
    @version 1.0.0
  */
 public abstract class BadMath {
+    public static int absoluteValue(int integer) {
+        return BadMath.absExact(integer);
+    }
+
+    public static long absoluteValue(long integer) {
+        return BadMath.absExact(integer);
+    }
+
     public static long unsignedMultiply(long... integers) {
         if (integers.length < 2) {
             throw new IllegalArgumentException("Expected at least two arguments.");
