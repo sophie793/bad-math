@@ -18,7 +18,7 @@ package indie.avishek3;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import indie.avishek3.BadMath;
+import indie.avishek3.utility.BadMath;
 
 public class BadMathTest {
     @Test
