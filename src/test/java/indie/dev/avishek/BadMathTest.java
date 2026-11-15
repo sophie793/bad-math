@@ -14,11 +14,11 @@
    along with bad-math.  If not, see <https:www.gnu.org/licenses/>.
 */
 
-package indie.avishek3;
+package indie.dev.avishek;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import indie.avishek3.utility.BadMath;
+import indie.dev.avishek.utility.BadMath;
 
 public class BadMathTest {
     @Test

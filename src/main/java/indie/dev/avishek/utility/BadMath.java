@@ -14,7 +14,7 @@
    along with bad-math.  If not, see <https:www.gnu.org/licenses/>.
 */
 
-package indie.avishek3.utility;
+package indie.dev.avishek.utility;
 
 /**
    This class contains better methods than Java's own Math class.
