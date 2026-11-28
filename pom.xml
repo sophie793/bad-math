@@ -4,15 +4,13 @@
 
     <parent>
         <groupId>indie.dev.avishek</groupId>
-        <artifactId>java-parent-project</artifactId>
+        <artifactId>java-super-pom</artifactId>
         <version>1.0.0</version>
     </parent>
 
-    <groupId>indie.dev.avishek</groupId>
     <artifactId>bad-math</artifactId>
     <version>1.0.0</version>
-
     <name>bad-math</name>
     <description>A Math class that extends Java API's Math class with better named vararg methods.</description>
-    <url>https://codeberg.org/avishek3/java-parent-project</url>
+    <url>https://codeberg.org/avishek3/bad-math.git</url>
 </project>
