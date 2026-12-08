@@ -62,10 +62,6 @@ public abstract class BadMath {
         return BadMath.unsignedMultiplyExact(x, y);
     }
 
-    public static long multiply(long x, int y) {
-        return BadMath.multiplyExact(x, y);
-    }
-
     public static long divide(long... integers) {
         if (integers.length < 2) {
             throw new IllegalArgumentException("Expected at least two arguments.");

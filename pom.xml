@@ -5,11 +5,11 @@
     <parent>
         <groupId>indie.dev.avishek</groupId>
         <artifactId>java-super-pom</artifactId>
-        <version>1.0.0</version>
+        <version>1.0.2</version>
     </parent>
 
     <artifactId>bad-math</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <name>bad-math</name>
     <description>A Math class that extends Java API's Math class with better named vararg methods.</description>
     <url>https://codeberg.org/avishek3/bad-math.git</url>
