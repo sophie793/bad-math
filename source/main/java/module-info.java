@@ -1,3 +1,3 @@
-module avishek.utilities {
-    exports indie.dev.avishek.utility;
+module sophie.utilities {
+    exports sophie.utility;
 }

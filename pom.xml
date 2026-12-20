@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>indie.dev.avishek</groupId>
+        <groupId>indie.dev.sophie</groupId>
         <artifactId>java-super-pom</artifactId>
         <version>1.0.2</version>
     </parent>

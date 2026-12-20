@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 Avishek Gorai avishek3@myyahoo.com
+/* Copyright (C) 2026 Sophie <sophie31911@outlook.com>
 
    bad-math is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -14,11 +14,11 @@
    along with bad-math.  If not, see <https:www.gnu.org/licenses/>.
 */
 
-package indie.dev.avishek.utility;
+package sophie.utility;
 
 /**
    This class contains better methods than Java's own Math class.
-   @author Avishek Gorai
+   @author Sophie
    @version 1.0.0
  */
 public abstract class BadMath {

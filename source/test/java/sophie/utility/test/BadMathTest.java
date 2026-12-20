@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 Avishek Gorai avishek3@myyahoo.com
+/* Copyright (C) 2026 Sophie <sophie31911@outlook.com>
 
    bad-math is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -14,11 +14,11 @@
    along with bad-math.  If not, see <https:www.gnu.org/licenses/>.
 */
 
-package indie.dev.avishek;
+package sophie.utility.test;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import indie.dev.avishek.utility.BadMath;
+import sophie.utility.BadMath;
 
 public class BadMathTest {
     @Test
