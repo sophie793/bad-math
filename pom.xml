@@ -12,5 +12,5 @@
     <version>1.0.1</version>
     <name>bad-math</name>
     <description>A Math class that extends Java API's Math class with better named vararg methods.</description>
-    <url>https://codeberg.org/avishek3/bad-math.git</url>
+    <url>https://github.com/sophie793/bad-math</url>
 </project>
